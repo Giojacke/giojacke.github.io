@@ -1,0 +1,141 @@
+# ============================================================
+#  CodHector — configuración de Hugo + PaperMod
+# ============================================================
+baseURL = "https://giojacke.github.io/"
+locale = "es-co"   # antes "languageCode" (obsoleto desde Hugo 0.158)
+defaultContentLanguage = "es"
+title = "CodHector"
+theme = "PaperMod"
+
+enableRobotsTXT = true
+enableEmoji = true
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[pagination]
+  pagerSize = 10
+
+[minify]
+  disableXML = true
+  minifyOutput = true
+
+# Salida JSON en la portada: la usa la página de búsqueda de PaperMod
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+# Resaltado de código
+[markup]
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    style = "dracula"
+  [markup.goldmark.renderer]
+    unsafe = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+# ------------------------------------------------------------
+#  Parámetros del tema
+# ------------------------------------------------------------
+[params]
+  env = "production"
+  title = "CodHector"
+  description = "Blog de tecnología en español: programación, automatización, IA, Power Platform, Python y más."
+  keywords = ["programación", "automatización", "IA", "Power Platform", "Python", "blog"]
+  author = "Hector"
+  DateFormat = "2 January 2006"
+  mainSections = ["posts"]
+
+  # Tema: oscuro por defecto, con botón para cambiar a claro
+  defaultTheme = "dark"
+  disableThemeToggle = false
+
+  # Lectura cómoda
+  ShowReadingTime = true
+  ShowWordCount = false
+  ShowToc = true
+  TocOpen = false
+  ShowCodeCopyButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowShareButtons = false
+  ShowRssButtonInSectionTermList = true
+  disableSpecial1stPost = false
+  disableScrollToTop = false
+
+  # Logo de texto: el "</>" se agrega con CSS (assets/css/extended/codhector.css)
+  [params.label]
+    text = "codhector"
+
+  # Ícono del sitio (pestaña del navegador)
+  [params.assets]
+    favicon = "favicon.svg"
+    favicon16x16 = "favicon.svg"
+    favicon32x32 = "favicon.svg"
+    apple_touch_icon = "favicon.svg"
+
+  # Portada
+  [params.homeInfoParams]
+    Title = "Hola, soy Hector 👋 — CodHector"
+    Content = "Escribo sobre **programación, automatización, IA, Power Platform y Python**: guías prácticas, trucos y aprendizajes del día a día, todo en español."
+
+  # Redes sociales (completa las URLs y quita el # para activarlas)
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/Giojacke"
+  # [[params.socialIcons]]
+  #   name = "tiktok"
+  #   url = "https://www.tiktok.com/@TU_USUARIO"
+  # [[params.socialIcons]]
+  #   name = "linkedin"
+  #   url = "https://www.linkedin.com/in/TU_USUARIO"
+  [[params.socialIcons]]
+    name = "rss"
+    url = "index.xml"
+
+  # Opciones del buscador (Fuse.js, incluido en el tema)
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    location = 0
+    distance = 1000
+    threshold = 0.4
+    minMatchCharLength = 0
+    keys = ["title", "permalink", "summary", "content"]
+
+  [params.footer]
+    text = "Hecho con 💜 por Hector"
+
+# ------------------------------------------------------------
+#  Menú principal
+# ------------------------------------------------------------
+[menus]
+  [[menus.main]]
+    identifier = "inicio"
+    name = "Inicio"
+    url = "/"
+    weight = 10
+  [[menus.main]]
+    identifier = "posts"
+    name = "Posts"
+    url = "/posts/"
+    weight = 20
+  [[menus.main]]
+    identifier = "etiquetas"
+    name = "Etiquetas"
+    url = "/tags/"
+    weight = 30
+  [[menus.main]]
+    identifier = "buscar"
+    name = "Buscar"
+    url = "/buscar/"
+    weight = 40
+  [[menus.main]]
+    identifier = "sobre-mi"
+    name = "Sobre mí"
+    url = "/sobre-mi/"
+    weight = 50

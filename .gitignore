@@ -1,0 +1,27 @@
+# --- Salida y caché de Hugo (se generan al compilar) ---
+public/
+resources/_gen/
+.hugo_build.lock
+hugo_stats.json
+
+# --- Secretos: NUNCA subir ---
+.env
+.env.*
+*.pem
+*.key
+secrets*
+
+# --- Sistema operativo y editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Configuración local de herramientas/agentes ---
+.atl/
+
+# --- Capturas de pruebas de navegador ---
+.playwright-mcp/

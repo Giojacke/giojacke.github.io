@@ -1,0 +1,235 @@
+/* ============================================================
+   CodHector — identidad visual
+   PaperMod une automáticamente todo lo que esté en
+   assets/css/extended/ después de sus propios estilos.
+   ============================================================ */
+
+:root {
+    /* Paleta de marca */
+    --ch-night: #05041a;
+    --ch-night-2: #0d0b2e;
+    --ch-purple: #7c3aed;
+    --ch-lilac: #b07cff;
+    --ch-blue: #3b2bff;
+    --ch-gradient: linear-gradient(135deg, var(--ch-purple) 0%, var(--ch-blue) 100%);
+
+    /* Tipografía: Inter si está instalada, si no, la del sistema */
+    --ch-font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+    --ch-font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas,
+        "SFMono-Regular", Menlo, "Liberation Mono", monospace;
+
+    /* Modo claro: acentos morados sobre blanco */
+    --ch-accent: var(--ch-purple);
+    --ch-logo-text: #14112e;
+    --theme: #ffffff;
+    --entry: #ffffff;
+    --primary: #14112e;
+    --secondary: #5b5675;
+    --tertiary: #e4dcfb;
+    --content: #1f1b3a;
+    --code-block-bg: #0d0b2e;
+    --code-bg: #f1ebff;
+    --border: #e4dcfb;
+}
+
+:root[data-theme="dark"] {
+    /* Modo oscuro: azul-noche + lila */
+    --ch-accent: var(--ch-lilac);
+    --ch-logo-text: #ffffff;
+    --theme: var(--ch-night);
+    --entry: #0f0c30;
+    --primary: #ece9ff;
+    --secondary: #a49fc6;
+    --tertiary: #2a2560;
+    --content: #d6d3f0;
+    --code-block-bg: #0a0826;
+    --code-bg: #1b1748;
+    --border: #231e55;
+}
+
+[data-theme="dark"] .list {
+    background: var(--theme);
+}
+
+/* ---------- Tipografía general ---------- */
+body {
+    font-family: var(--ch-font-sans);
+}
+
+code,
+pre,
+kbd,
+.post-content pre code,
+.highlight code {
+    font-family: var(--ch-font-mono);
+}
+
+/* ---------- Logo:  </> codhector ---------- */
+.logo a {
+    font-family: var(--ch-font-sans);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ch-logo-text);
+}
+
+.logo a::before {
+    content: "</>";
+    color: var(--ch-lilac);
+    margin-inline-end: 0.35em;
+    font-family: var(--ch-font-mono);
+    font-weight: 700;
+}
+
+:root:not([data-theme="dark"]) .logo a::before {
+    color: var(--ch-purple);
+}
+
+/* Encabezado con una franja degradada morado → azul */
+.header {
+    border-top: 4px solid transparent;
+    border-image: var(--ch-gradient) 1;
+}
+
+/* Menú */
+#menu a:hover,
+#menu .active {
+    color: var(--ch-accent);
+}
+
+#menu .active {
+    border-bottom-color: var(--ch-accent);
+}
+
+/* ---------- Portada ---------- */
+.home-info {
+    position: relative;
+    overflow: hidden;
+    padding: 2.25rem 2rem;
+    border-radius: 16px;
+    background: var(--ch-gradient);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 18px 40px -20px rgba(124, 58, 237, 0.65);
+}
+
+.home-info .entry-header h1 {
+    color: #ffffff;
+    font-size: 2.1rem;
+    line-height: 1.2;
+}
+
+.home-info .entry-content,
+.home-info .entry-content p,
+.home-info .entry-content strong {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.home-info .social-icons a,
+.home-info .social-icons a svg {
+    color: #ffffff;
+}
+
+.home-info .social-icons a:hover {
+    opacity: 0.8;
+}
+
+/* ---------- Tarjetas de posts ---------- */
+.post-entry {
+    border: 1px solid var(--border);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.post-entry:hover {
+    border-color: var(--ch-accent);
+    transform: translateY(-2px);
+}
+
+.post-entry:active {
+    transform: scale(0.99);
+}
+
+/* ---------- Contenido ---------- */
+.post-content a,
+.toc a:hover,
+.breadcrumbs a:hover,
+.paginav a:hover .title,
+.post-tags a:hover {
+    color: var(--ch-accent);
+}
+
+.post-content a {
+    box-shadow: 0 1px 0 var(--ch-accent);
+}
+
+.post-content blockquote {
+    border-inline-start-color: var(--ch-accent);
+}
+
+/* Código en línea */
+.post-content :not(pre) > code {
+    color: var(--ch-accent);
+}
+
+/* Bloques de código con borde morado */
+.post-content .highlight,
+.post-content pre {
+    border-radius: 10px;
+}
+
+.post-content .highlight {
+    border: 1px solid var(--ch-purple);
+    box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.15), 0 10px 30px -18px rgba(124, 58, 237, 0.7);
+}
+
+.post-content .highlight pre {
+    border: none;
+}
+
+.post-content > pre {
+    border: 1px solid var(--ch-purple);
+}
+
+.copy-code {
+    background: var(--ch-purple) !important;
+    color: #ffffff !important;
+}
+
+/* ---------- Etiquetas y búsqueda ---------- */
+.post-tags a {
+    border-color: var(--border);
+}
+
+.terms-tags a:hover {
+    background: var(--ch-accent);
+    color: #ffffff;
+}
+
+#searchbox input:focus {
+    border-color: var(--ch-accent);
+}
+
+.searchResults li.focus,
+.searchResults li:hover {
+    border-color: var(--ch-accent) !important;
+}
+
+/* ---------- Botón "subir" ---------- */
+.top-link {
+    background: var(--ch-purple);
+}
+
+.top-link svg {
+    color: #ffffff;
+}
+
+/* ---------- Móvil ---------- */
+@media screen and (max-width: 768px) {
+    .home-info {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .home-info .entry-header h1 {
+        font-size: 1.6rem;
+    }
+}
