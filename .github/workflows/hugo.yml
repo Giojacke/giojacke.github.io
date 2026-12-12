@@ -1,21 +1,17 @@
-# Compila el sitio con Hugo Extended y lo publica en GitHub Pages
+# Seguridad (Gitleaks + Grype) -> compilación con Hugo Extended -> despliegue en GitHub Pages
 name: Publicar CodHector en GitHub Pages
 
 on:
   push:
     branches: ["main"]
-  workflow_dispatch: # permite lanzarlo a mano desde la pestaña Actions
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch: # manual: Gitleaks revisa TODO el historial (no despliega)
+  schedule:
+    - cron: "0 11 * * 1" # lunes 6:00 a. m. (Bogotá): escaneo del historial completo
 
-# Permisos mínimos necesarios para publicar en Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-# Solo un despliegue a la vez; no cancela uno que ya esté en curso
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+# Sin permisos por defecto: cada job pide solo lo que necesita
+permissions: {}
 
 defaults:
   run:
@@ -25,8 +21,60 @@ env:
   HUGO_VERSION: "0.172.1" # versión fija de Hugo Extended
 
 jobs:
-  build:
+  # ------------------------------------------------------------------
+  # 1) Seguridad: secretos (Gitleaks) y vulnerabilidades (Grype)
+  # ------------------------------------------------------------------
+  seguridad:
+    name: Seguridad (Gitleaks + Grype)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read       # leer el código y el historial
+      pull-requests: read  # Gitleaks lista los commits del PR
+    steps:
+      - name: Checkout (historial completo)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # push: commits del push · pull_request: commits del PR
+      # workflow_dispatch / schedule: historial completo
+      - name: Gitleaks (detección de secretos)
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false" # sin comentarios en PRs -> solo permisos de lectura
+
+      - name: Grype (vulnerabilidades en dependencias)
+        id: grype
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          path: "."
+          fail-build: true
+          severity-cutoff: high
+          output-format: table
+          output-file: grype-resultados.txt
+
+      - name: Mostrar resultado de Grype
+        if: always()
+        run: |
+          {
+            echo "### Grype — resultado del escaneo"
+            echo '```'
+            if [ -s grype-resultados.txt ]; then cat grype-resultados.txt; else echo "Sin vulnerabilidades encontradas."; fi
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # ------------------------------------------------------------------
+  # 2) Compilación (también en PRs, para validar que el sitio compila)
+  # ------------------------------------------------------------------
+  build:
+    name: Compilar sitio
+    needs: seguridad
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Instalar Hugo Extended (release oficial)
         run: |
@@ -40,31 +88,42 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-
-      - name: Configurar GitHub Pages
-        id: pages
-        uses: actions/configure-pages@v6
+          persist-credentials: false
 
       - name: Compilar con Hugo
         env:
           HUGO_ENVIRONMENT: production
           HUGO_ENV: production
           TZ: America/Bogota
-        run: |
-          hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        run: hugo --gc --minify
 
       - name: Subir artefacto de Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
+  # ------------------------------------------------------------------
+  # 3) Despliegue: SOLO en push a main
+  # ------------------------------------------------------------------
   deploy:
+    name: Desplegar en GitHub Pages
     needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v6
+
       - name: Desplegar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
