@@ -1,0 +1,23 @@
+.post-content .ch-term{margin:1.4rem 0 2rem;border-radius:10px;overflow:hidden;background:#0b0a1f;border:1px solid rgba(124,58,237,.45);box-shadow:0 10px 30px rgba(59,43,255,.18);font-family:"Cascadia Mono","Cascadia Code",Consolas,"Courier New",monospace}
+.post-content .ch-term__bar{display:flex;align-items:center;gap:.6rem;padding:.45rem .8rem;background:linear-gradient(90deg,#1b1240,#14122e 60%,#101a45);border-bottom:1px solid rgba(124,58,237,.35);color:#d9d2f5;font-size:.8rem}
+.post-content .ch-term__icon{background:#000;color:#b07cff;border:1px solid #7c3aed;border-radius:3px;padding:0 .3rem;font-size:.7rem;font-weight:700}
+.post-content .ch-term__title{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-content .ch-term__ctrls{display:flex;gap:1rem;color:#8b86a8;font-size:.8rem}
+.post-content .ch-term__ctrls .x{color:#c4b5fd}
+.post-content .ch-term__body{padding:.9rem 1rem 1rem}
+.post-content .ch-line{margin-bottom:.75rem}
+.post-content .ch-com{color:#8b86a8;font-size:.82rem;margin-bottom:.15rem}
+.post-content .ch-cmd{display:flex;align-items:center;gap:.5rem;overflow-x:auto}
+.post-content .ch-prompt{color:#b07cff;font-size:.88rem;white-space:nowrap;user-select:none}
+.post-content .ch-term code{background:none;padding:0;margin:0;border:0;color:#f1edff;font-family:inherit;font-size:.9rem;font-weight:600;white-space:pre}
+.post-content .ch-copy{margin-left:auto;flex-shrink:0;font-family:inherit;font-size:.7rem;padding:.15rem .55rem;border-radius:5px;border:1px solid rgba(176,124,255,.5);background:rgba(124,58,237,.15);color:#d8c7ff;cursor:pointer;opacity:.55;transition:opacity .2s,background .2s}
+.post-content .ch-line:hover .ch-copy,.post-content .ch-copy:focus{opacity:1}
+.post-content .ch-copy:hover{background:rgba(124,58,237,.4)}
+.post-content .ch-copy.ok{background:#7c3aed;color:#fff;opacity:1}
+.post-content .ch-cursor{margin-top:.2rem}
+.post-content .ch-blink{color:#f1edff;animation:ch-blink 1s steps(1) infinite}
+@keyframes ch-blink{50%{opacity:0}}
+.post-content .ch-dl-wrap{margin:1.2rem 0 1.6rem}
+.post-content .ch-dl{display:inline-block;padding:.7rem 1.3rem;border-radius:8px;background:linear-gradient(90deg,#7c3aed,#3b2bff);color:#fff!important;font-weight:700;text-decoration:none!important;box-shadow:0 6px 18px rgba(124,58,237,.35);border:0!important}
+.post-content .ch-dl:hover{filter:brightness(1.12)}
+@media (max-width:600px){.post-content .ch-prompt{display:none}.post-content .ch-copy{opacity:1}}

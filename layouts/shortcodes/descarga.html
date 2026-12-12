@@ -1,0 +1,5 @@
+{{- $url := .Get "url" -}}
+{{- $texto := .Get "texto" | default "Descargar" -}}
+<p class="ch-dl-wrap">
+  <a class="ch-dl" href="{{ $url | relURL }}" download>📄 {{ $texto }}</a>
+</p>

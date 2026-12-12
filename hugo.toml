@@ -87,12 +87,13 @@ buildExpired = false
   [[params.socialIcons]]
     name = "github"
     url = "https://github.com/Giojacke"
+  # TikTok: pendiente — reemplaza TU_USUARIO y quita los # para activarlo
   # [[params.socialIcons]]
   #   name = "tiktok"
   #   url = "https://www.tiktok.com/@TU_USUARIO"
-  # [[params.socialIcons]]
-  #   name = "linkedin"
-  #   url = "https://www.linkedin.com/in/TU_USUARIO"
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/giovany-valencia-2418021a6"
   [[params.socialIcons]]
     name = "rss"
     url = "index.xml"

@@ -1,0 +1,43 @@
+{{- /*
+  Ventana tipo "Símbolo del sistema" (cmd). Cada línea: comando | descripción
+*/ -}}
+{{- $titulo := .Get "titulo" | default "Símbolo del sistema" -}}
+<div class="ch-term" role="group" aria-label="{{ $titulo }}">
+  <div class="ch-term__bar">
+    <span class="ch-term__icon">C:\</span>
+    <span class="ch-term__title">Símbolo del sistema — {{ $titulo }}</span>
+    <span class="ch-term__ctrls" aria-hidden="true"><span>─</span><span>□</span><span class="x">✕</span></span>
+  </div>
+  <div class="ch-term__body">
+    {{- range split (trim .Inner "\n\r ") "\n" }}
+    {{- $l := trim . " \r\t" }}
+    {{- if $l }}
+    {{- $p := split $l " | " }}
+    {{- $cmd := trim (index $p 0) " " }}
+    <div class="ch-line">
+      {{- if gt (len $p) 1 }}
+      <div class="ch-com">:: {{ trim (index $p 1) " " }}</div>
+      {{- end }}
+      <div class="ch-cmd">
+        <span class="ch-prompt">C:\codhector&gt;</span><code>{{ $cmd }}</code>
+        <button type="button" class="ch-copy" data-cmd="{{ $cmd }}" aria-label="Copiar comando">Copiar</button>
+      </div>
+    </div>
+    {{- end }}
+    {{- end }}
+    <div class="ch-cmd ch-cursor"><span class="ch-prompt">C:\codhector&gt;</span><span class="ch-blink">_</span></div>
+  </div>
+</div>
+{{- if not (.Page.Store.Get "chTermScript") }}
+{{- .Page.Store.Set "chTermScript" true }}
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.ch-copy');
+  if (!b) return;
+  navigator.clipboard.writeText(b.dataset.cmd).then(function () {
+    b.textContent = '¡Copiado!'; b.classList.add('ok');
+    setTimeout(function () { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 1500);
+  });
+});
+</script>
+{{- end }}
